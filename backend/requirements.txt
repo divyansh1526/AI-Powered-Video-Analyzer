@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+openai-whisper
+torch
+numpy
+transformers
+Pillow
+python-dotenv
+pyannote.audio
+torchaudio
+qdrant-client
+google-genai
