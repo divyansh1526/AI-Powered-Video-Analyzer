@@ -49,3 +49,6 @@ htmlcov/
 # Qdrant / Vector DB local storage
 storage/
 qdrant_storage/
+
+uploads
+frames

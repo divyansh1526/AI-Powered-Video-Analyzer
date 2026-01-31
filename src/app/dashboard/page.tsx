@@ -4,12 +4,19 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Home } from 'lucide-react';
 import { VideoUpload } from '@/components/video-upload';
-import { useRouter } from 'next/navigation';
 import { isAuthenticated } from '@/lib/auth';
 import { api } from '@/lib/api';
+import { useRouter } from 'next/navigation';
+import { logout } from '@/lib/auth';
+import { Button } from '@/components/ui/button';
 
 export default function DashboardPage() {
   const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.replace('/login');
+  };
 
   const handleUpload = (file: File) => {
     // In a real app, we would upload to server here.
@@ -53,7 +60,7 @@ export default function DashboardPage() {
           <Home size={18} />
           <span className='text-sm font-medium'>Back to Home</span>
         </Link>
-        <button className='flex items-center gap-2 px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 hover:text-white hover:border-zinc-700 transition-all shadow-sm' onClick={api.logout}>Logout</button>
+        <Button onClick={handleLogout}>Logout</Button>
       </div>
 
       <div className='text-center space-y-4'>
@@ -64,7 +71,7 @@ export default function DashboardPage() {
           search.
         </p>
       </div>
-
+    
       <VideoUpload onUpload={handleUpload} />
     </div>
   );
